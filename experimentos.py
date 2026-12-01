@@ -17,11 +17,11 @@ REPETICIONES = 3                      # 3 x 4 x 3 = 36 pruebas
 CSV_SALIDA = "tiempos.csv"
 EVIDENCIAS = "evidencias"
 TIMEOUT = "1800s"
-MOUNT_PATH = "/datos"                 # donde se monta datos/ dentro del pod
-DATA_DIR = "/datos/entrada/stanforddogs"
+MOUNT_PATH = "/data"
+DATA_DIR = "/data/entrada/stanforddogs"
 SALIDA_LOCAL = "datos/salida"         # misma carpeta vista desde tu compu
-SALIDA_POD = "/datos/salida"
-HOST_PATH = "/datos"                  # ruta en los nodos de Kind (revisa el YAML de Pamela)
+SALIDA_POD = "/data/salida"
+HOST_PATH = "/data"
 
 PLANTILLA = """\
 apiVersion: batch/v1
@@ -41,7 +41,6 @@ spec:
       - name: worker
         image: {imagen}
         imagePullPolicy: IfNotPresent
-        command: ["python", "worker.py"]
         env:
         - name: TOTAL_TASKS
           value: "{completions}"
