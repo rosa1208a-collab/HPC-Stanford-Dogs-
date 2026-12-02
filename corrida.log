@@ -1,0 +1,72 @@
+[1/36] bordes-block-p1-r1: 73.1s ok=True
+[2/36] bordes-block-p1-r2: 73.0s ok=True
+[3/36] bordes-block-p1-r3: 74.7s ok=True
+[4/36] bordes-block-p2-r1: 39.3s ok=True
+[5/36] bordes-block-p2-r2: 37.5s ok=True
+[6/36] bordes-block-p2-r3: 37.8s ok=True
+[7/36] bordes-block-p4-r1: 22.8s ok=True
+[8/36] bordes-block-p4-r2: 21.1s ok=True
+[9/36] bordes-block-p4-r3: 21.4s ok=True
+[10/36] bordes-block-p8-r1: 15.5s ok=True
+[11/36] bordes-block-p8-r2: 15.7s ok=True
+[12/36] bordes-block-p8-r3: 14.0s ok=True
+[13/36] bordes-cyclic-p1-r1: 73.2s ok=True
+[14/36] bordes-cyclic-p1-r2: 72.4s ok=True
+[15/36] bordes-cyclic-p1-r3: 73.0s ok=True
+[16/36] bordes-cyclic-p2-r1: 38.2s ok=True
+[17/36] bordes-cyclic-p2-r2: 39.8s ok=True
+[18/36] bordes-cyclic-p2-r3: 38.5s ok=True
+[19/36] bordes-cyclic-p4-r1: 21.1s ok=True
+[20/36] bordes-cyclic-p4-r2: 21.3s ok=True
+[21/36] bordes-cyclic-p4-r3: 21.4s ok=True
+[22/36] bordes-cyclic-p8-r1: 15.1s ok=True
+[23/36] bordes-cyclic-p8-r2: 13.6s ok=True
+[24/36] bordes-cyclic-p8-r3: 13.3s ok=True
+[25/36] bordes-lpt-p1-r1: 76.8s ok=True
+[26/36] bordes-lpt-p1-r2: 74.3s ok=True
+[27/36] bordes-lpt-p1-r3: 72.8s ok=True
+[28/36] bordes-lpt-p2-r1: 39.3s ok=True
+[29/36] bordes-lpt-p2-r2: 39.5s ok=True
+[30/36] bordes-lpt-p2-r3: 38.3s ok=True
+[31/36] bordes-lpt-p4-r1: 22.1s ok=True
+[32/36] bordes-lpt-p4-r2: 21.1s ok=True
+[33/36] bordes-lpt-p4-r3: 23.0s ok=True
+[34/36] bordes-lpt-p8-r1: 23.6s ok=True
+[35/36] bordes-lpt-p8-r2: 20.8s ok=True
+[36/36] bordes-lpt-p8-r3: 22.3s ok=True
+[1/36] block p1 r1: ya estaba, se salta
+[2/36] block p1 r2: ya estaba, se salta
+[3/36] block p1 r3: ya estaba, se salta
+[4/36] block p2 r1: ya estaba, se salta
+[5/36] block p2 r2: ya estaba, se salta
+[6/36] block p2 r3: ya estaba, se salta
+[7/36] block p4 r1: ya estaba, se salta
+[8/36] block p4 r2: ya estaba, se salta
+[9/36] block p4 r3: ya estaba, se salta
+[10/36] block p8 r1: ya estaba, se salta
+[11/36] block p8 r2: ya estaba, se salta
+[12/36] block p8 r3: ya estaba, se salta
+[13/36] cyclic p1 r1: ya estaba, se salta
+[14/36] cyclic p1 r2: ya estaba, se salta
+[15/36] cyclic p1 r3: ya estaba, se salta
+[16/36] cyclic p2 r1: ya estaba, se salta
+[17/36] cyclic p2 r2: ya estaba, se salta
+[18/36] cyclic p2 r3: ya estaba, se salta
+[19/36] cyclic p4 r1: ya estaba, se salta
+[20/36] cyclic p4 r2: ya estaba, se salta
+[21/36] cyclic p4 r3: ya estaba, se salta
+[22/36] cyclic p8 r1: ya estaba, se salta
+[23/36] cyclic p8 r2: ya estaba, se salta
+[24/36] cyclic p8 r3: ya estaba, se salta
+[25/36] lpt p1 r1: ya estaba, se salta
+[26/36] lpt p1 r2: ya estaba, se salta
+[27/36] lpt p1 r3: ya estaba, se salta
+[28/36] lpt p2 r1: ya estaba, se salta
+[29/36] lpt p2 r2: ya estaba, se salta
+[30/36] lpt p2 r3: ya estaba, se salta
+[31/36] lpt p4 r1: ya estaba, se salta
+[32/36] lpt p4 r2: ya estaba, se salta
+[33/36] lpt p4 r3: ya estaba, se salta
+[34/36] bordes-lpt-p8-r1: 14.4s ok=True
+[35/36] bordes-lpt-p8-r2: 14.5s ok=True
+[36/36] bordes-lpt-p8-r3: 14.1s ok=True

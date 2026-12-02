@@ -37,6 +37,9 @@ spec:
   template:
     spec:
       restartPolicy: Never
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
       containers:
       - name: worker
         image: {imagen}
@@ -110,6 +113,12 @@ def correr_job(estrategia, paralelismo, rep, fallo=-1):
 
 def correr_experimentos():
     nuevo = not os.path.exists(CSV_SALIDA)
+    hechos = set()
+    if not nuevo:
+        with open(CSV_SALIDA) as g:
+            for r in csv.DictReader(g):
+                if r["exito"] == "True":
+                    hechos.add((r["estrategia"], r["paralelismo"], r["repeticion"]))
     with open(CSV_SALIDA, "a", newline="") as f:
         w = csv.writer(f)
         if nuevo:
@@ -119,6 +128,9 @@ def correr_experimentos():
             for p in PARALELISMOS:
                 for rep in range(1, REPETICIONES + 1):
                     n += 1
+                    if (est, str(p), str(rep)) in hechos:
+                        print(f"[{n}/36] {est} p{p} r{rep}: ya estaba, se salta")
+                        continue
                     seg, ok, nombre = correr_job(est, p, rep)
                     w.writerow([est, p, rep, f"{seg:.2f}", ok])
                     f.flush()

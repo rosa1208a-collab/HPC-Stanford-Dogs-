@@ -1,0 +1,63 @@
+Name:               bordes-fallo
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=4322e524-cb86-4223-a200-1858fbefb226
+Labels:             batch.kubernetes.io/controller-uid=4322e524-cb86-4223-a200-1858fbefb226
+                    batch.kubernetes.io/job-name=bordes-fallo
+                    controller-uid=4322e524-cb86-4223-a200-1858fbefb226
+                    job-name=bordes-fallo
+Annotations:        <none>
+Parallelism:        4
+Completions:        8
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Tue, 01 Dec 2026 23:39:28 -0600
+Completed At:       Tue, 01 Dec 2026 23:39:58 -0600
+Duration:           30s
+Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 1 Failed
+Completed Indexes:  0-7
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=4322e524-cb86-4223-a200-1858fbefb226
+           batch.kubernetes.io/job-name=bordes-fallo
+           controller-uid=4322e524-cb86-4223-a200-1858fbefb226
+           job-name=bordes-fallo
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   8
+      ESTRATEGIA:    block
+      FALLO_INDICE:  3
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-fallo
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  30s   job-controller  Created pod: bordes-fallo-0-qlxwg
+  Normal  SuccessfulCreate  30s   job-controller  Created pod: bordes-fallo-1-dfqmt
+  Normal  SuccessfulCreate  30s   job-controller  Created pod: bordes-fallo-2-czqr5
+  Normal  SuccessfulCreate  30s   job-controller  Created pod: bordes-fallo-3-rl7c6
+  Normal  SuccessfulCreate  19s   job-controller  Created pod: bordes-fallo-4-vtkm8
+  Normal  SuccessfulCreate  19s   job-controller  Created pod: bordes-fallo-6-snlgt
+  Normal  SuccessfulCreate  19s   job-controller  Created pod: bordes-fallo-5-l45j4
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-fallo-3-h6bz2
+  Normal  SuccessfulCreate  9s    job-controller  Created pod: bordes-fallo-7-4qw96
+  Normal  Completed         0s    job-controller  Job completed

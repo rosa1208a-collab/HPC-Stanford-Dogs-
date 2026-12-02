@@ -1,0 +1,9 @@
+NAME                       READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+bordes-lpt-p1-r3-0-b8c96   0/1     Completed   0          81s   10.244.3.74   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p1-r3-1-s5c4l   0/1     Completed   0          72s   10.244.3.75   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p1-r3-2-pwln2   0/1     Completed   0          61s   10.244.1.79   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r3-3-j9nf2   0/1     Completed   0          52s   10.244.1.80   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r3-4-s9c5k   0/1     Completed   0          42s   10.244.2.80   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r3-5-s2m7m   0/1     Completed   0          32s   10.244.2.81   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r3-6-jqw4q   0/1     Completed   0          21s   10.244.2.82   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r3-7-fkbs2   0/1     Completed   0          11s   10.244.1.81   stanford-dogs-worker3   <none>           <none>
