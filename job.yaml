@@ -36,6 +36,14 @@ spec:
                 fieldRef:
                   fieldPath: spec.nodeName
 
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
           volumeMounts:
             - name: datos
               mountPath: /data

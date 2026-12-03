@@ -10,11 +10,12 @@ import csv, os, shutil, subprocess, sys, time
 
 # ---------- Configuracion (ajusta a lo de Pamela) ----------
 IMAGEN = "bordes:1.1"
-NUM_TAREAS = 8
+NUM_TAREAS = 16
 ESTRATEGIAS = ["block", "cyclic", "lpt"]
 PARALELISMOS = [1, 2, 4, 8]
 REPETICIONES = 3                      # 3 x 4 x 3 = 36 pruebas
 CSV_SALIDA = "tiempos.csv"
+CSV_CAMPOS = ["estrategia", "paralelismo", "repeticion", "tiempo_s", "exito", "tareas"]
 EVIDENCIAS = "evidencias"
 TIMEOUT = "1800s"
 MOUNT_PATH = "/data"
@@ -116,13 +117,19 @@ def correr_experimentos():
     hechos = set()
     if not nuevo:
         with open(CSV_SALIDA) as g:
-            for r in csv.DictReader(g):
-                if r["exito"] == "True":
+            reader = csv.DictReader(g)
+            if not set(CSV_CAMPOS).issubset(reader.fieldnames or []):
+                raise ValueError(
+                    f"{CSV_SALIDA} no incluye la columna 'tareas'. "
+                    "Conserva el archivo histórico y prepara uno compatible antes de continuar."
+                )
+            for r in reader:
+                if r["exito"] == "True" and int(r["tareas"]) == NUM_TAREAS:
                     hechos.add((r["estrategia"], r["paralelismo"], r["repeticion"]))
     with open(CSV_SALIDA, "a", newline="") as f:
         w = csv.writer(f)
         if nuevo:
-            w.writerow(["estrategia", "paralelismo", "repeticion", "tiempo_s", "exito"])
+            w.writerow(CSV_CAMPOS)
         n = 0
         for est in ESTRATEGIAS:
             for p in PARALELISMOS:
@@ -132,7 +139,7 @@ def correr_experimentos():
                         print(f"[{n}/36] {est} p{p} r{rep}: ya estaba, se salta")
                         continue
                     seg, ok, nombre = correr_job(est, p, rep)
-                    w.writerow([est, p, rep, f"{seg:.2f}", ok])
+                    w.writerow([est, p, rep, f"{seg:.2f}", ok, NUM_TAREAS])
                     f.flush()
                     print(f"[{n}/36] {nombre}: {seg:.1f}s ok={ok}")
                     sh(f"kubectl delete job {nombre} --ignore-not-found")

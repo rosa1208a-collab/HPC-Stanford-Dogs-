@@ -16,11 +16,20 @@ import matplotlib.pyplot as plt
 CSV = "tiempos.csv"
 PARTES = "evidencias/partes"
 SALIDA = "analisis"
+NUM_TAREAS = 16
 
 
 def tabla():
     df = pd.read_csv(CSV)
+    if "tareas" not in df.columns:
+        raise ValueError("tiempos.csv no indica el número de tareas por ejecución.")
     df = df[df["exito"].astype(str) == "True"]
+    df = df[df["tareas"] == NUM_TAREAS]
+    if df.empty:
+        raise ValueError(
+            f"No hay ejecuciones exitosas con {NUM_TAREAS} tareas en {CSV}; "
+            "corre primero python experimentos.py correr."
+        )
     # promedio de las repeticiones
     m = df.groupby(["estrategia", "paralelismo"])["tiempo_s"].agg(["mean", "std"]).reset_index()
     m = m.rename(columns={"mean": "tiempo_prom_s", "std": "desv_s"})
@@ -51,7 +60,9 @@ def desbalance():
         tiempos = []
         for js in glob.glob(os.path.join(carpeta, "part-*.json")):
             with open(js) as f:
-                tiempos.append(json.load(f)["worker_seconds"])
+                parte = json.load(f)
+                if parte.get("total_tasks") == NUM_TAREAS:
+                    tiempos.append(parte["worker_seconds"])
         if tiempos:
             filas.append({"estrategia": est, "paralelismo": int(p[1:]),
                           "desbalance": max(tiempos) / (sum(tiempos) / len(tiempos))})
