@@ -5,3 +5,5 @@ datos/.stanforddogs-*/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+kind-config.angel.yaml
+kind-config.local.yaml

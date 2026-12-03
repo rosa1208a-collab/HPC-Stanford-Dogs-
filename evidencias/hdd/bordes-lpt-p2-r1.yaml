@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bordes-lpt-p2-r1
+spec:
+  completionMode: Indexed
+  completions: 8
+  parallelism: 2
+  backoffLimitPerIndex: 3
+  maxFailedIndexes: 2
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+      - name: worker
+        image: bordes:1.1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: TOTAL_TASKS
+          value: "8"
+        - name: ESTRATEGIA
+          value: "lpt"
+        - name: FALLO_INDICE
+          value: "-1"
+        - name: DATA_DIR
+          value: "/data/entrada/stanforddogs"
+        - name: OUTPUT_DIR
+          value: "/data/salida/bordes-lpt-p2-r1"
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        resources:
+          requests: {cpu: "250m", memory: "256Mi"}
+          limits: {cpu: "500m", memory: "512Mi"}
+        volumeMounts:
+        - name: datos
+          mountPath: /data
+      volumes:
+      - name: datos
+        hostPath:
+          path: /data

@@ -1,0 +1,13 @@
+{
+  "index": 4,
+  "total_tasks": 8,
+  "strategy": "cyclic",
+  "node": "stanford-dogs-worker3",
+  "assigned": 625,
+  "processed": 625,
+  "failed": 0,
+  "list_seconds": 0.10647,
+  "process_seconds": 3.869337,
+  "worker_seconds": 4.306461,
+  "started_at": "2026-12-02T05:53:35.542198+00:00"
+}

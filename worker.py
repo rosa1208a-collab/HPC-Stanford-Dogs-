@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import heapq
 import json
 import os
 import socket
@@ -41,6 +42,39 @@ def block_for_task(paths: list[Path], index: int, total_tasks: int) -> list[Path
     start = len(paths) * index // total_tasks
     end = len(paths) * (index + 1) // total_tasks
     return paths[start:end]
+
+
+def lpt_for_task(paths: list[Path], index: int, total_tasks: int) -> list[Path]:
+    # imágenes de mayor a menor tamaño, cada una a la tarea con menos carga
+    sizes = sorted(
+        ((p.stat().st_size, i) for i, p in enumerate(paths)),
+        key=lambda x: (-x[0], x[1]),
+    )
+    heap = [(0, t) for t in range(total_tasks)]
+    heapq.heapify(heap)
+    mine: list[Path] = []
+    for size, i in sizes:
+        load, t = heapq.heappop(heap)
+        if t == index:
+            mine.append(paths[i])
+        heapq.heappush(heap, (load + size, t))
+    return sorted(mine)
+
+
+def assign_images(
+    paths: list[Path], index: int, total_tasks: int, strategy: str
+) -> list[Path]:
+    if total_tasks < 1:
+        raise ValueError("total_tasks debe ser mayor que cero.")
+    if index < 0 or index >= total_tasks:
+        raise ValueError(f"index debe estar entre 0 y {total_tasks - 1}.")
+    if strategy == "block":
+        return block_for_task(paths, index, total_tasks)
+    if strategy == "cyclic":
+        return paths[index::total_tasks]
+    if strategy == "lpt":
+        return lpt_for_task(paths, index, total_tasks)
+    raise ValueError(f"Estrategia desconocida: {strategy}")
 
 
 def process_image(
@@ -108,6 +142,7 @@ def run_worker(
     input_dir: Path,
     output_dir: Path,
     threshold: int,
+    strategy: str = "block",
 ) -> dict[str, object]:
     if not input_dir.is_dir():
         raise FileNotFoundError(f"No existe la carpeta de imágenes: {input_dir}")
@@ -120,7 +155,7 @@ def run_worker(
         if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
     )
     list_seconds = time.perf_counter() - list_started
-    assigned = block_for_task(images, index, total_tasks)
+    assigned = assign_images(images, index, total_tasks, strategy)
 
     rows: list[dict[str, object]] = []
     process_seconds = 0.0
@@ -152,7 +187,7 @@ def run_worker(
             {
                 "index": index,
                 "total_tasks": total_tasks,
-                "strategy": "block",
+                "strategy": strategy,
                 "image": source.relative_to(input_dir).as_posix(),
                 **result,
             }
@@ -162,7 +197,7 @@ def run_worker(
     metadata: dict[str, object] = {
         "index": index,
         "total_tasks": total_tasks,
-        "strategy": "block",
+        "strategy": strategy,
         "node": os.environ.get("NODE_NAME", socket.gethostname()),
         "assigned": len(assigned),
         "processed": len(assigned) - failed,
@@ -203,17 +238,32 @@ def main() -> int:
         default=Path(os.environ.get("OUTPUT_DIR", "datos/salida/demo")),
     )
     parser.add_argument("--threshold", type=int, default=80)
+    parser.add_argument(
+        "--strategy",
+        default=os.environ.get("ESTRATEGIA", "block"),
+        choices=["block", "cyclic", "lpt"],
+    )
     args = parser.parse_args()
     if not 0 <= args.threshold <= 255:
         parser.error("--threshold debe estar entre 0 y 255.")
 
     try:
+        # fallo provocado: truena solo la primera vez
+        fallo = int(os.environ.get("FALLO_INDICE", "-1"))
+        marca = args.output_dir / f"fallo_{fallo}.marca"
+        if args.index == fallo and not marca.exists():
+            args.output_dir.mkdir(parents=True, exist_ok=True)
+            marca.touch()
+            print(f"Fallo provocado en índice {fallo}", file=sys.stderr)
+            return 1
+
         run_worker(
             args.index,
             args.total_tasks,
             args.input_dir,
             args.output_dir,
             args.threshold,
+            args.strategy,
         )
     except (OSError, ValueError) as exc:
         print(f"Error en worker: {exc}", file=sys.stderr)

@@ -1,0 +1,62 @@
+Name:               bordes-block-p4-r1
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=03d7fc21-d738-4e4f-9fed-2579e66e1cf3
+Labels:             batch.kubernetes.io/controller-uid=03d7fc21-d738-4e4f-9fed-2579e66e1cf3
+                    batch.kubernetes.io/job-name=bordes-block-p4-r1
+                    controller-uid=03d7fc21-d738-4e4f-9fed-2579e66e1cf3
+                    job-name=bordes-block-p4-r1
+Annotations:        <none>
+Parallelism:        4
+Completions:        8
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Tue, 01 Dec 2026 23:47:02 -0600
+Completed At:       Tue, 01 Dec 2026 23:47:24 -0600
+Duration:           22s
+Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
+Completed Indexes:  0-7
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=03d7fc21-d738-4e4f-9fed-2579e66e1cf3
+           batch.kubernetes.io/job-name=bordes-block-p4-r1
+           controller-uid=03d7fc21-d738-4e4f-9fed-2579e66e1cf3
+           job-name=bordes-block-p4-r1
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   8
+      ESTRATEGIA:    block
+      FALLO_INDICE:  -1
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-block-p4-r1
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-block-p4-r1-0-75lkq
+  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-block-p4-r1-2-2wr5s
+  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-block-p4-r1-1-zmkx6
+  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-block-p4-r1-3-8x822
+  Normal  SuccessfulCreate  13s   job-controller  Created pod: bordes-block-p4-r1-4-sk92z
+  Normal  SuccessfulCreate  13s   job-controller  Created pod: bordes-block-p4-r1-6-ft7bq
+  Normal  SuccessfulCreate  13s   job-controller  Created pod: bordes-block-p4-r1-5-rkr9w
+  Normal  SuccessfulCreate  12s   job-controller  Created pod: bordes-block-p4-r1-7-njv2c
+  Normal  Completed         1s    job-controller  Job completed
