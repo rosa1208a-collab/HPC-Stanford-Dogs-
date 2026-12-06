@@ -1,9 +1,17 @@
-NAME                         READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
-bordes-block-p8-r1-0-h86gm   0/1     Completed   0          15s   10.244.3.34   stanford-dogs-worker2   <none>           <none>
-bordes-block-p8-r1-1-9cpxc   0/1     Completed   0          15s   10.244.1.27   stanford-dogs-worker3   <none>           <none>
-bordes-block-p8-r1-2-cvjks   0/1     Completed   0          15s   10.244.2.26   stanford-dogs-worker    <none>           <none>
-bordes-block-p8-r1-3-lm72f   0/1     Completed   0          15s   10.244.2.27   stanford-dogs-worker    <none>           <none>
-bordes-block-p8-r1-4-9gfdb   0/1     Completed   0          15s   10.244.1.28   stanford-dogs-worker3   <none>           <none>
-bordes-block-p8-r1-5-jsq8d   0/1     Completed   0          15s   10.244.1.29   stanford-dogs-worker3   <none>           <none>
-bordes-block-p8-r1-6-k2szr   0/1     Completed   0          15s   10.244.3.35   stanford-dogs-worker2   <none>           <none>
-bordes-block-p8-r1-7-nc5j4   0/1     Completed   0          15s   10.244.3.36   stanford-dogs-worker2   <none>           <none>
+NAME                          READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+bordes-block-p8-r1-0-hvrk7    0/1     Completed   0          16s   10.244.3.54   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r1-1-2ltj6    0/1     Completed   0          16s   10.244.2.45   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r1-10-xl72v   0/1     Completed   0          9s    10.244.1.53   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r1-11-lq9s4   0/1     Completed   0          8s    10.244.2.48   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r1-12-5xf29   0/1     Completed   0          8s    10.244.2.49   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r1-13-qhtzb   0/1     Completed   0          8s    10.244.1.54   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r1-14-jmhr5   0/1     Completed   0          8s    10.244.3.59   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r1-15-7md6p   0/1     Completed   0          8s    10.244.1.55   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r1-2-q8nrn    0/1     Completed   0          16s   10.244.1.51   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r1-3-jlb96    0/1     Completed   0          16s   10.244.3.55   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r1-4-4rn45    0/1     Completed   0          16s   10.244.1.52   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r1-5-q8vg2    0/1     Completed   0          16s   10.244.2.47   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r1-6-j4tk6    0/1     Completed   0          16s   10.244.3.56   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r1-7-g9468    0/1     Completed   0          16s   10.244.2.46   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r1-8-ncfhb    0/1     Completed   0          9s    10.244.3.57   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r1-9-zvppl    0/1     Completed   0          9s    10.244.3.58   stanford-dogs-worker    <none>           <none>

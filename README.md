@@ -112,6 +112,11 @@ python experimentos.py correr
 python experimentos.py fallo
 ```
 
+Antes de ejecutar, los comandos verifican el contexto `kind-stanford-dogs`, que
+los nodos estén listos y que existan las 5,000 imágenes. Si Kubernetes no puede
+crear o consultar un Job, el runner se detiene y no registra ese fallo de
+conexión como una medición experimental.
+
 `tiempos.csv` conserva las 36 mediciones anteriores con `tareas=8`; las
 nuevas corridas registran `tareas=16` y no se confunden con aquellas.
 

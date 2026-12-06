@@ -1,25 +1,25 @@
 Name:               bordes-block-p8-r3
 Namespace:          default
-Selector:           batch.kubernetes.io/controller-uid=61ec1ffb-c65d-45df-a27f-9566086795e6
-Labels:             batch.kubernetes.io/controller-uid=61ec1ffb-c65d-45df-a27f-9566086795e6
+Selector:           batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+Labels:             batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
                     batch.kubernetes.io/job-name=bordes-block-p8-r3
-                    controller-uid=61ec1ffb-c65d-45df-a27f-9566086795e6
+                    controller-uid=4e00255d-853f-4c24-891b-f180c4064790
                     job-name=bordes-block-p8-r3
 Annotations:        <none>
 Parallelism:        8
-Completions:        8
+Completions:        16
 Completion Mode:    Indexed
 Suspend:            false
 Backoff Limit:      2147483647
-Start Time:         Tue, 01 Dec 2026 23:48:40 -0600
-Completed At:       Tue, 01 Dec 2026 23:48:54 -0600
-Duration:           14s
-Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
-Completed Indexes:  0-7
+Start Time:         Sun, 06 Dec 2026 13:47:25 -0600
+Completed At:       Sun, 06 Dec 2026 13:47:41 -0600
+Duration:           16s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
 Pod Template:
-  Labels:  batch.kubernetes.io/controller-uid=61ec1ffb-c65d-45df-a27f-9566086795e6
+  Labels:  batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
            batch.kubernetes.io/job-name=bordes-block-p8-r3
-           controller-uid=61ec1ffb-c65d-45df-a27f-9566086795e6
+           controller-uid=4e00255d-853f-4c24-891b-f180c4064790
            job-name=bordes-block-p8-r3
   Containers:
    worker:
@@ -33,7 +33,7 @@ Pod Template:
       cpu:     250m
       memory:  256Mi
     Environment:
-      TOTAL_TASKS:   8
+      TOTAL_TASKS:   16
       ESTRATEGIA:    block
       FALLO_INDICE:  -1
       DATA_DIR:      /data/entrada/stanforddogs
@@ -49,14 +49,15 @@ Pod Template:
   Node-Selectors:  <none>
   Tolerations:     <none>
 Events:
-  Type    Reason            Age   From            Message
-  ----    ------            ----  ----            -------
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-0-6jtvl
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-2-vrmbg
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-1-7pl44
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-6-vbhht
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-5-fl79m
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-3-d6w8v
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-4-d5v9r
-  Normal  SuccessfulCreate  14s   job-controller  Created pod: bordes-block-p8-r3-7-5cblv
-  Normal  Completed         0s    job-controller  Job completed
+  Type    Reason            Age              From            Message
+  ----    ------            ----             ----            -------
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-0-kkn8h
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-2-xq6zp
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-5-nbz2c
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-6-jbxn5
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-3-wq6js
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-4-cjftc
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-7-2gbzv
+  Normal  SuccessfulCreate  9s               job-controller  Created pod: bordes-block-p8-r3-8-g8nwc
+  Normal  SuccessfulCreate  7s (x7 over 8s)  job-controller  (combined from similar events): Created pod: bordes-block-p8-r3-15-m9rcw
+  Normal  Completed         0s               job-controller  Job completed

@@ -1,0 +1,13 @@
+{
+  "index": 10,
+  "total_tasks": 16,
+  "strategy": "block",
+  "node": "stanford-dogs-worker2",
+  "assigned": 312,
+  "processed": 312,
+  "failed": 0,
+  "list_seconds": 0.156034,
+  "process_seconds": 2.608515,
+  "worker_seconds": 3.026786,
+  "started_at": "2026-12-06T19:47:01.752725+00:00"
+}

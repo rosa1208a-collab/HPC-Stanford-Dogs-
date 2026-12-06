@@ -4,7 +4,7 @@ metadata:
   name: bordes-lpt-p8-r3
 spec:
   completionMode: Indexed
-  completions: 8
+  completions: 16
   parallelism: 8
   backoffLimitPerIndex: 3
   maxFailedIndexes: 2
@@ -20,7 +20,7 @@ spec:
         imagePullPolicy: IfNotPresent
         env:
         - name: TOTAL_TASKS
-          value: "8"
+          value: "16"
         - name: ESTRATEGIA
           value: "lpt"
         - name: FALLO_INDICE

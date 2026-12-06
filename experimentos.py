@@ -7,13 +7,14 @@ Uso (desde la raiz del repo):
   python experimentos.py fallo     # prueba de tolerancia a fallos
 """
 import csv, os, shutil, subprocess, sys, time
+from pathlib import Path
 
 # ---------- Configuracion (ajusta a lo de Pamela) ----------
 IMAGEN = "bordes:1.1"
 NUM_TAREAS = 16
-ESTRATEGIAS = ["block", "cyclic", "lpt"]
+ESTRATEGIAS = ["block", "lpt"]
 PARALELISMOS = [1, 2, 4, 8]
-REPETICIONES = 3                      # 3 x 4 x 3 = 36 pruebas
+REPETICIONES = 3                      # 2 x 4 x 3 = 24 pruebas
 CSV_SALIDA = "tiempos.csv"
 CSV_CAMPOS = ["estrategia", "paralelismo", "repeticion", "tiempo_s", "exito", "tareas"]
 EVIDENCIAS = "evidencias"
@@ -23,6 +24,9 @@ DATA_DIR = "/data/entrada/stanforddogs"
 SALIDA_LOCAL = "datos/salida"         # misma carpeta vista desde tu compu
 SALIDA_POD = "/data/salida"
 HOST_PATH = "/data"
+CONTEXTO_ESPERADO = "kind-stanford-dogs"
+DATASET_LOCAL = Path("datos/entrada/stanforddogs")
+EXTENSIONES_IMAGEN = {".jpg", ".jpeg", ".png"}
 
 PLANTILLA = """\
 apiVersion: batch/v1
@@ -77,6 +81,53 @@ def sh(cmd):
     return subprocess.run(cmd, shell=True, text=True, capture_output=True)
 
 
+def comprobar_precondiciones():
+    if shutil.which("kubectl") is None:
+        raise RuntimeError("No se encontró kubectl en PATH.")
+
+    contexto = sh("kubectl config current-context")
+    if contexto.returncode != 0:
+        detalle = (contexto.stderr or contexto.stdout).strip()
+        raise RuntimeError(f"No se pudo consultar el contexto de kubectl: {detalle}")
+    contexto_actual = contexto.stdout.strip()
+    if contexto_actual != CONTEXTO_ESPERADO:
+        raise RuntimeError(
+            f"Contexto activo: {contexto_actual or '(ninguno)'}. "
+            f"Activa {CONTEXTO_ESPERADO} antes de ejecutar los experimentos."
+        )
+
+    nodos = sh("kubectl get nodes --no-headers --request-timeout=5s")
+    if nodos.returncode != 0:
+        detalle = (nodos.stderr or nodos.stdout).strip()
+        raise RuntimeError(f"No se puede contactar el clúster Kubernetes: {detalle}")
+    if not nodos.stdout.strip():
+        raise RuntimeError("El clúster Kubernetes no reporta nodos.")
+
+    listos = sh("kubectl wait --for=condition=Ready nodes --all --timeout=10s")
+    if listos.returncode != 0:
+        detalle = (listos.stderr or listos.stdout).strip()
+        raise RuntimeError(f"Hay nodos de Kubernetes que no están Ready: {detalle}")
+
+    if not DATASET_LOCAL.is_dir():
+        raise RuntimeError(f"No existe el dataset local: {DATASET_LOCAL}")
+    cantidad = sum(
+        1
+        for ruta in DATASET_LOCAL.rglob("*")
+        if ruta.is_file() and ruta.suffix.lower() in EXTENSIONES_IMAGEN
+    )
+    if cantidad != 5000:
+        raise RuntimeError(
+            f"Se requieren las 5000 imágenes del dataset; se encontraron {cantidad} "
+            f"en {DATASET_LOCAL}."
+        )
+
+
+def exigir_exito(resultado, accion):
+    if resultado.returncode != 0:
+        detalle = (resultado.stderr or resultado.stdout).strip()
+        raise RuntimeError(f"{accion} falló: {detalle}")
+
+
 def correr_job(estrategia, paralelismo, rep, fallo=-1):
     nombre = "bordes-fallo" if fallo >= 0 else f"bordes-{estrategia}-p{paralelismo}-r{rep}"
     yaml_txt = PLANTILLA.format(
@@ -89,18 +140,33 @@ def correr_job(estrategia, paralelismo, rep, fallo=-1):
         f.write(yaml_txt)
 
     # limpiar corrida anterior (job y carpeta de salida)
-    sh(f"kubectl delete job {nombre} --ignore-not-found")
+    exigir_exito(
+        sh(f"kubectl delete job {nombre} --ignore-not-found"),
+        f"Eliminar Job anterior {nombre}",
+    )
     shutil.rmtree(os.path.join(SALIDA_LOCAL, nombre), ignore_errors=True)
 
     t0 = time.perf_counter()
-    sh(f"kubectl apply -f {ruta_yaml}")
+    exigir_exito(sh(f"kubectl apply -f {ruta_yaml}"), f"Crear Job {nombre}")
     r = sh(f"kubectl wait --for=condition=complete job/{nombre} --timeout={TIMEOUT}")
     seg = time.perf_counter() - t0
     ok = r.returncode == 0
 
+    if not ok:
+        exigir_exito(
+            sh(f"kubectl get job {nombre} -o name --request-timeout=5s"),
+            f"Consultar Job {nombre} después de fallar la espera",
+        )
+
     # evidencias
-    sh(f"kubectl get pods -l job-name={nombre} -o wide > {EVIDENCIAS}/{nombre}_pods.txt")
-    sh(f"kubectl describe job {nombre} > {EVIDENCIAS}/{nombre}_describe.txt")
+    pods = sh(f"kubectl get pods -l job-name={nombre} -o wide")
+    exigir_exito(pods, f"Guardar pods del Job {nombre}")
+    with open(f"{EVIDENCIAS}/{nombre}_pods.txt", "w") as f:
+        f.write(pods.stdout)
+    descripcion = sh(f"kubectl describe job {nombre}")
+    exigir_exito(descripcion, f"Guardar descripción del Job {nombre}")
+    with open(f"{EVIDENCIAS}/{nombre}_describe.txt", "w") as f:
+        f.write(descripcion.stdout)
     # guardar solo los part-*.csv/json (para el desbalance) y borrar los PNG
     salida = os.path.join(SALIDA_LOCAL, nombre)
     destino = os.path.join(EVIDENCIAS, "partes", nombre)
@@ -113,6 +179,7 @@ def correr_job(estrategia, paralelismo, rep, fallo=-1):
 
 
 def correr_experimentos():
+    comprobar_precondiciones()
     nuevo = not os.path.exists(CSV_SALIDA)
     hechos = set()
     if not nuevo:
@@ -147,18 +214,27 @@ def correr_experimentos():
 
 def prueba_fallo(indice=3):
     """El worker del indice FALLO_INDICE truena la primera vez y Kubernetes lo reintenta."""
+    comprobar_precondiciones()
     seg, ok, nombre = correr_job("block", 4, 1, fallo=indice)
     print(f"Job con fallo en indice {indice}: {seg:.1f}s, termino bien={ok}")
-    sh(f"kubectl get pods -l job-name={nombre} -o wide > {EVIDENCIAS}/fallo_pods.txt")
-    sh(f"kubectl get job {nombre} -o yaml > {EVIDENCIAS}/fallo_job.yaml")
+    pods = sh(f"kubectl get pods -l job-name={nombre} -o wide")
+    exigir_exito(pods, f"Guardar pods del Job de fallo {nombre}")
+    Path(EVIDENCIAS, "fallo_pods.txt").write_text(pods.stdout, encoding="utf-8")
+    job = sh(f"kubectl get job {nombre} -o yaml")
+    exigir_exito(job, f"Guardar YAML del Job de fallo {nombre}")
+    Path(EVIDENCIAS, "fallo_job.yaml").write_text(job.stdout, encoding="utf-8")
     print("Revisa evidencias/fallo_pods.txt: un pod Error y otro Completed para ese indice.")
 
 
 if __name__ == "__main__":
     accion = sys.argv[1] if len(sys.argv) > 1 else ""
-    if accion == "correr":
-        correr_experimentos()
-    elif accion == "fallo":
-        prueba_fallo()
-    else:
-        print(__doc__)
+    try:
+        if accion == "correr":
+            correr_experimentos()
+        elif accion == "fallo":
+            prueba_fallo()
+        else:
+            print(__doc__)
+    except RuntimeError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc

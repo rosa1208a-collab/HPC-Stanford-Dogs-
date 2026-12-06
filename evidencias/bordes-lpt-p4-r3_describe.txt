@@ -1,25 +1,25 @@
 Name:               bordes-lpt-p4-r3
 Namespace:          default
-Selector:           batch.kubernetes.io/controller-uid=e0e598c1-aed0-4733-9ada-070a88beb8cc
-Labels:             batch.kubernetes.io/controller-uid=e0e598c1-aed0-4733-9ada-070a88beb8cc
+Selector:           batch.kubernetes.io/controller-uid=0541b301-3b57-4595-9e8c-e61d1203f9a8
+Labels:             batch.kubernetes.io/controller-uid=0541b301-3b57-4595-9e8c-e61d1203f9a8
                     batch.kubernetes.io/job-name=bordes-lpt-p4-r3
-                    controller-uid=e0e598c1-aed0-4733-9ada-070a88beb8cc
+                    controller-uid=0541b301-3b57-4595-9e8c-e61d1203f9a8
                     job-name=bordes-lpt-p4-r3
 Annotations:        <none>
 Parallelism:        4
-Completions:        8
+Completions:        16
 Completion Mode:    Indexed
 Suspend:            false
 Backoff Limit:      2147483647
-Start Time:         Wed, 02 Dec 2026 00:02:45 -0600
-Completed At:       Wed, 02 Dec 2026 00:03:08 -0600
-Duration:           23s
-Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
-Completed Indexes:  0-7
+Start Time:         Sun, 06 Dec 2026 13:55:51 -0600
+Completed At:       Sun, 06 Dec 2026 13:56:17 -0600
+Duration:           26s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
 Pod Template:
-  Labels:  batch.kubernetes.io/controller-uid=e0e598c1-aed0-4733-9ada-070a88beb8cc
+  Labels:  batch.kubernetes.io/controller-uid=0541b301-3b57-4595-9e8c-e61d1203f9a8
            batch.kubernetes.io/job-name=bordes-lpt-p4-r3
-           controller-uid=e0e598c1-aed0-4733-9ada-070a88beb8cc
+           controller-uid=0541b301-3b57-4595-9e8c-e61d1203f9a8
            job-name=bordes-lpt-p4-r3
   Containers:
    worker:
@@ -33,7 +33,7 @@ Pod Template:
       cpu:     250m
       memory:  256Mi
     Environment:
-      TOTAL_TASKS:   8
+      TOTAL_TASKS:   16
       ESTRATEGIA:    lpt
       FALLO_INDICE:  -1
       DATA_DIR:      /data/entrada/stanforddogs
@@ -49,14 +49,15 @@ Pod Template:
   Node-Selectors:  <none>
   Tolerations:     <none>
 Events:
-  Type    Reason            Age   From            Message
-  ----    ------            ----  ----            -------
-  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-lpt-p4-r3-0-zgzwz
-  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-lpt-p4-r3-1-w8fw6
-  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-lpt-p4-r3-2-hh87d
-  Normal  SuccessfulCreate  23s   job-controller  Created pod: bordes-lpt-p4-r3-3-br89b
-  Normal  SuccessfulCreate  12s   job-controller  Created pod: bordes-lpt-p4-r3-4-t7jbt
-  Normal  SuccessfulCreate  12s   job-controller  Created pod: bordes-lpt-p4-r3-5-d7k2w
-  Normal  SuccessfulCreate  12s   job-controller  Created pod: bordes-lpt-p4-r3-6-x95wh
-  Normal  SuccessfulCreate  12s   job-controller  Created pod: bordes-lpt-p4-r3-7-pqkzs
-  Normal  Completed         0s    job-controller  Job completed
+  Type    Reason            Age               From            Message
+  ----    ------            ----              ----            -------
+  Normal  SuccessfulCreate  26s               job-controller  Created pod: bordes-lpt-p4-r3-0-khsbt
+  Normal  SuccessfulCreate  26s               job-controller  Created pod: bordes-lpt-p4-r3-1-8vp9h
+  Normal  SuccessfulCreate  26s               job-controller  Created pod: bordes-lpt-p4-r3-2-7rhgj
+  Normal  SuccessfulCreate  26s               job-controller  Created pod: bordes-lpt-p4-r3-3-sf8gl
+  Normal  SuccessfulCreate  20s               job-controller  Created pod: bordes-lpt-p4-r3-4-p5hxx
+  Normal  SuccessfulCreate  20s               job-controller  Created pod: bordes-lpt-p4-r3-6-xxvw2
+  Normal  SuccessfulCreate  20s               job-controller  Created pod: bordes-lpt-p4-r3-7-rmq8l
+  Normal  SuccessfulCreate  14s               job-controller  Created pod: bordes-lpt-p4-r3-8-ml4xl
+  Normal  SuccessfulCreate  6s (x7 over 14s)  job-controller  (combined from similar events): Created pod: bordes-lpt-p4-r3-15-zhnq5
+  Normal  Completed         0s                job-controller  Job completed

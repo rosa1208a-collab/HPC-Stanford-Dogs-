@@ -1,25 +1,25 @@
 Name:               bordes-lpt-p1-r3
 Namespace:          default
-Selector:           batch.kubernetes.io/controller-uid=a03c39ab-29b0-460c-aada-4e143d192f9d
-Labels:             batch.kubernetes.io/controller-uid=a03c39ab-29b0-460c-aada-4e143d192f9d
+Selector:           batch.kubernetes.io/controller-uid=a88a3da6-c21d-4942-99ed-d8a346749a51
+Labels:             batch.kubernetes.io/controller-uid=a88a3da6-c21d-4942-99ed-d8a346749a51
                     batch.kubernetes.io/job-name=bordes-lpt-p1-r3
-                    controller-uid=a03c39ab-29b0-460c-aada-4e143d192f9d
+                    controller-uid=a88a3da6-c21d-4942-99ed-d8a346749a51
                     job-name=bordes-lpt-p1-r3
 Annotations:        <none>
 Parallelism:        1
-Completions:        8
+Completions:        16
 Completion Mode:    Indexed
 Suspend:            false
 Backoff Limit:      2147483647
-Start Time:         Tue, 01 Dec 2026 23:58:50 -0600
-Completed At:       Wed, 02 Dec 2026 00:00:03 -0600
-Duration:           73s
-Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
-Completed Indexes:  0-7
+Start Time:         Sun, 06 Dec 2026 13:50:55 -0600
+Completed At:       Sun, 06 Dec 2026 13:52:32 -0600
+Duration:           97s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
 Pod Template:
-  Labels:  batch.kubernetes.io/controller-uid=a03c39ab-29b0-460c-aada-4e143d192f9d
+  Labels:  batch.kubernetes.io/controller-uid=a88a3da6-c21d-4942-99ed-d8a346749a51
            batch.kubernetes.io/job-name=bordes-lpt-p1-r3
-           controller-uid=a03c39ab-29b0-460c-aada-4e143d192f9d
+           controller-uid=a88a3da6-c21d-4942-99ed-d8a346749a51
            job-name=bordes-lpt-p1-r3
   Containers:
    worker:
@@ -33,7 +33,7 @@ Pod Template:
       cpu:     250m
       memory:  256Mi
     Environment:
-      TOTAL_TASKS:   8
+      TOTAL_TASKS:   16
       ESTRATEGIA:    lpt
       FALLO_INDICE:  -1
       DATA_DIR:      /data/entrada/stanforddogs
@@ -49,14 +49,16 @@ Pod Template:
   Node-Selectors:  <none>
   Tolerations:     <none>
 Events:
-  Type    Reason            Age   From            Message
-  ----    ------            ----  ----            -------
-  Normal  SuccessfulCreate  73s   job-controller  Created pod: bordes-lpt-p1-r3-0-snrms
-  Normal  SuccessfulCreate  64s   job-controller  Created pod: bordes-lpt-p1-r3-1-d5nlt
-  Normal  SuccessfulCreate  55s   job-controller  Created pod: bordes-lpt-p1-r3-2-hzr9z
-  Normal  SuccessfulCreate  46s   job-controller  Created pod: bordes-lpt-p1-r3-3-wzj92
-  Normal  SuccessfulCreate  37s   job-controller  Created pod: bordes-lpt-p1-r3-4-rfst8
-  Normal  SuccessfulCreate  28s   job-controller  Created pod: bordes-lpt-p1-r3-5-gr9hm
-  Normal  SuccessfulCreate  19s   job-controller  Created pod: bordes-lpt-p1-r3-6-k6ddn
-  Normal  SuccessfulCreate  9s    job-controller  Created pod: bordes-lpt-p1-r3-7-64pj2
-  Normal  Completed         0s    job-controller  Job completed
+  Type    Reason            Age               From            Message
+  ----    ------            ----              ----            -------
+  Normal  SuccessfulCreate  97s               job-controller  Created pod: bordes-lpt-p1-r3-0-zwx5x
+  Normal  SuccessfulCreate  91s               job-controller  Created pod: bordes-lpt-p1-r3-1-c5qhd
+  Normal  SuccessfulCreate  85s               job-controller  Created pod: bordes-lpt-p1-r3-2-lzjq7
+  Normal  SuccessfulCreate  79s               job-controller  Created pod: bordes-lpt-p1-r3-3-txmnx
+  Normal  SuccessfulCreate  73s               job-controller  Created pod: bordes-lpt-p1-r3-4-cnlvv
+  Normal  SuccessfulCreate  67s               job-controller  Created pod: bordes-lpt-p1-r3-5-xswn5
+  Normal  SuccessfulCreate  61s               job-controller  Created pod: bordes-lpt-p1-r3-6-fr8tw
+  Normal  SuccessfulCreate  55s               job-controller  Created pod: bordes-lpt-p1-r3-7-58w2f
+  Normal  SuccessfulCreate  49s               job-controller  Created pod: bordes-lpt-p1-r3-8-9bnf5
+  Normal  SuccessfulCreate  6s (x7 over 42s)  job-controller  (combined from similar events): Created pod: bordes-lpt-p1-r3-15-fmlp2
+  Normal  Completed         0s                job-controller  Job completed
