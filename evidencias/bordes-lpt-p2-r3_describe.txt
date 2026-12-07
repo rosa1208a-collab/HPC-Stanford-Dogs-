@@ -1,0 +1,64 @@
+Name:               bordes-lpt-p2-r3
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=28b6b939-346f-4e5b-a050-cd64f763f2ff
+Labels:             batch.kubernetes.io/controller-uid=28b6b939-346f-4e5b-a050-cd64f763f2ff
+                    batch.kubernetes.io/job-name=bordes-lpt-p2-r3
+                    controller-uid=28b6b939-346f-4e5b-a050-cd64f763f2ff
+                    job-name=bordes-lpt-p2-r3
+Annotations:        <none>
+Parallelism:        2
+Completions:        16
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Sun, 06 Dec 2026 13:54:09 -0600
+Completed At:       Sun, 06 Dec 2026 13:54:58 -0600
+Duration:           49s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=28b6b939-346f-4e5b-a050-cd64f763f2ff
+           batch.kubernetes.io/job-name=bordes-lpt-p2-r3
+           controller-uid=28b6b939-346f-4e5b-a050-cd64f763f2ff
+           job-name=bordes-lpt-p2-r3
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   16
+      ESTRATEGIA:    lpt
+      FALLO_INDICE:  -1
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-lpt-p2-r3
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age               From            Message
+  ----    ------            ----              ----            -------
+  Normal  SuccessfulCreate  49s               job-controller  Created pod: bordes-lpt-p2-r3-0-b6lfm
+  Normal  SuccessfulCreate  49s               job-controller  Created pod: bordes-lpt-p2-r3-1-d44sc
+  Normal  SuccessfulCreate  42s               job-controller  Created pod: bordes-lpt-p2-r3-2-dvtwt
+  Normal  SuccessfulCreate  42s               job-controller  Created pod: bordes-lpt-p2-r3-3-wt6rn
+  Normal  SuccessfulCreate  36s               job-controller  Created pod: bordes-lpt-p2-r3-4-7bkb5
+  Normal  SuccessfulCreate  36s               job-controller  Created pod: bordes-lpt-p2-r3-5-chm2b
+  Normal  SuccessfulCreate  30s               job-controller  Created pod: bordes-lpt-p2-r3-6-grjlm
+  Normal  SuccessfulCreate  30s               job-controller  Created pod: bordes-lpt-p2-r3-7-cbh6r
+  Normal  SuccessfulCreate  24s               job-controller  Created pod: bordes-lpt-p2-r3-8-llv8z
+  Normal  SuccessfulCreate  6s (x7 over 24s)  job-controller  (combined from similar events): Created pod: bordes-lpt-p2-r3-15-2xx7z
+  Normal  Completed         0s                job-controller  Job completed

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Reporte técnico — Stanford Dogs</title>
+  <style>
+    @page { size: A4; margin: 9mm; }
+    body { font: 8.5pt/1.2 Arial, sans-serif; color: #17212b; }
+    h1 { font-size: 18pt; margin: 0 0 2mm; color: #153a5b; }
+    h2 { font-size: 12pt; color: #176b70; margin: 3mm 0 1mm; }
+    h3 { font-size: 10pt; margin: 2mm 0 1mm; }
+    p { margin: 1.2mm 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 7pt; margin: 1mm 0; }
+    th, td { border: 1px solid #aeb9c4; padding: .6mm 1mm; text-align: left; }
+    th { background: #e8f0f4; }
+    .notice { border-left: 4px solid #d58a00; background: #fff5dc; padding: 3mm; }
+    .small { font-size: 8pt; color: #4b5965; }
+    .charts { display: flex; gap: 4mm; }
+    .charts img { width: 46%; max-height: 42mm; object-fit: contain; }
+    img { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <section>
+    <h1>Procesamiento paralelo de Stanford Dogs</h1>
+    <p><strong>Reporte técnico — evidencia disponible al 3 de diciembre de 2026</strong></p>
+    <p>Proyecto de procesamiento de imágenes con Python, OpenCV, Docker y Jobs indexados de Kubernetes. Cada tarea procesa de forma independiente una parte de las 5,000 imágenes seleccionadas del dataset Stanford Dogs.</p>
+    <p class="notice"><strong>Alcance de estos resultados:</strong> las 36 mediciones disponibles se ejecutaron con 8 tareas (completions), tres estrategias, cuatro niveles de paralelismo y tres repeticiones. La versión detallada de la consigna solicita 16 tareas por experimento. Por lo tanto, los resultados y gráficas de este reporte son reales, pero son una corrida preliminar y no sustituyen la repetición con 16 tareas.</p>
+
+    <h2>Datos y arquitectura</h2>
+    <table>
+      <tr><th>Elemento</th><th>Resultado</th></tr>
+      <tr><td>Imágenes seleccionadas</td><td>5,000 de 20,580; semilla de selección 1208</td></tr>
+      <tr><td>Tamaño total de la muestra</td><td>192,491,119 bytes (aprox. 183.6 MiB)</td></tr>
+      <tr><td>Tamaño JPEG mínimo / promedio / máximo</td><td>3,232 / 38,498 / 765,749 bytes</td></tr>
+      <tr><td>Dimensiones observadas</td><td>100–3,264 px de ancho; 100–2,448 px de alto</td></tr>
+      <tr><td>Pipeline por imagen</td><td>Escala de grises → Gaussian blur 5×5 → Sobel X/Y → magnitud → umbral binario</td></tr>
+    </table>
+    <p>El worker ordena las rutas antes de asignarlas y admite reparto por bloques, cíclico o LPT (Largest Processing Time first), usando el tamaño del archivo como estimador de costo. Cada índice escribe CSV y JSON; <code>merge.py</code> une las partes y genera un mosaico.</p>
+
+    <h2>Diseño experimental</h2>
+    <p>Se ejecutaron 3 estrategias × 4 paralelismos (1, 2, 4 y 8) × 3 repeticiones = 36 corridas. Todas aparecen como exitosas en <code>tiempos.csv</code>. El Job indexado asignó 8 índices; el paralelismo controla cuántos pods pueden ejecutarse simultáneamente. Los tiempos reportados son promedios de pared registrados por el script de experimentos.</p>
+    <p class="small">Los datos de imagen se descargan localmente y están excluidos de Git. Las mediciones y evidencias se encuentran en el repositorio del proyecto.</p>
+  </section>
+
+  <section>
+    <h2>Rendimiento y ley de Amdahl</h2>
+    <p>Speedup: <em>S(p)=T(1)/T(p)</em>. Eficiencia: <em>E(p)=S(p)/p</em>. Fracción serial estimada con Karp–Flatt: <em>f=(1/S−1/p)/(1−1/p)</em>. Se muestra f para p&gt;1.</p>
+    <table>
+      <tr><th>Estrategia</th><th>Pods p</th><th>Tiempo medio (s)</th><th>Speedup</th><th>Eficiencia</th><th>f estimada</th></tr>
+      <tr><td>block</td><td>1</td><td>73.603</td><td>1.000</td><td>1.000</td><td>—</td></tr>
+      <tr><td>block</td><td>2</td><td>38.197</td><td>1.927</td><td>0.963</td><td>0.038</td></tr>
+      <tr><td>block</td><td>4</td><td>21.757</td><td>3.383</td><td>0.846</td><td>0.061</td></tr>
+      <tr><td>block</td><td>8</td><td>15.070</td><td>4.884</td><td>0.611</td><td>0.091</td></tr>
+      <tr><td>cyclic</td><td>1</td><td>72.843</td><td>1.000</td><td>1.000</td><td>—</td></tr>
+      <tr><td>cyclic</td><td>2</td><td>38.840</td><td>1.875</td><td>0.938</td><td>0.066</td></tr>
+      <tr><td>cyclic</td><td>4</td><td>21.250</td><td>3.428</td><td>0.857</td><td>0.056</td></tr>
+      <tr><td>cyclic</td><td>8</td><td>14.003</td><td>5.202</td><td>0.650</td><td>0.077</td></tr>
+      <tr><td>lpt</td><td>1</td><td>74.677</td><td>1.000</td><td>1.000</td><td>—</td></tr>
+      <tr><td>lpt</td><td>2</td><td>39.017</td><td>1.914</td><td>0.957</td><td>0.045</td></tr>
+      <tr><td>lpt</td><td>4</td><td>22.070</td><td>3.384</td><td>0.846</td><td>0.061</td></tr>
+      <tr><td>lpt</td><td>8</td><td>14.337</td><td>5.209</td><td>0.651</td><td>0.077</td></tr>
+    </table>
+    <div class="charts">
+      <img src="analisis/speedup.png" alt="Speedup por estrategia">
+      <img src="analisis/eficiencia.png" alt="Eficiencia por estrategia">
+    </div>
+    <p>Al pasar de 1 a 8 pods, el speedup medido fue 4.88× en block, 5.20× en cyclic y 5.21× en LPT. La eficiencia disminuye a cerca de 61–65% con 8 pods; la mejora sublineal es compatible con límites de CPU, contención de disco, costos de pods y trabajo no paralelizable.</p>
+  </section>
+
+  <section>
+    <h2>Balance de carga y tolerancia a fallos</h2>
+    <p>El índice de desbalance se calcula como máximo / promedio de <code>worker_seconds</code> entre los índices. Un valor próximo a 1 indica tiempos más parejos.</p>
+    <table>
+      <tr><th>Estrategia</th><th>p=1</th><th>p=2</th><th>p=4</th><th>p=8</th></tr>
+      <tr><td>block</td><td>1.096</td><td>1.080</td><td>1.096</td><td>1.119</td></tr>
+      <tr><td>cyclic</td><td>1.051</td><td>1.067</td><td>1.056</td><td>1.087</td></tr>
+      <tr><td>lpt</td><td>1.092</td><td>1.078</td><td>1.074</td><td>1.082</td></tr>
+    </table>
+    <div class="charts">
+      <img src="analisis/desbalance.png" alt="Desbalance por estrategia">
+      <img src="analisis/tiempos.png" alt="Tiempo medio por estrategia">
+    </div>
+    <p>En p=8, LPT presentó el menor desbalance (1.082), seguido de cyclic (1.087); block fue el más alto (1.119). La diferencia es pequeña en esta muestra. El tamaño del JPEG es solo un estimador del costo: la resolución y el trabajo de decodificación también influyen.</p>
+
+    <h2>Prueba de fallo</h2>
+    <p>Se provocó una salida no cero en el índice 3. La evidencia registra un pod en estado Error y un pod de reemplazo Completed para ese mismo índice; el Job terminó con los 8 índices exitosos. La plantilla usa <code>backoffLimitPerIndex: 3</code> y <code>maxFailedIndexes: 2</code>.</p>
+    <p class="small">Evidencia: <code>evidencias/fallo_log.txt</code>, <code>evidencias/fallo_pods.txt</code> y <code>evidencias/fallo_job.yaml</code>.</p>
+
+    <h2>Conclusión y trabajo pendiente</h2>
+    <p>Las tres estrategias escalan al aumentar paralelismo; cyclic y LPT obtuvieron el speedup más alto a p=8, mientras que LPT tuvo el menor desbalance. No debe concluirse que LPT siempre es superior: el beneficio depende de cuánto predice el tamaño del archivo el costo real de procesar cada imagen.</p>
+    <p class="notice"><strong>Para convertir este informe en la entrega final:</strong> repetir las 36 corridas con 16 tareas según la consigna detallada, regenerar tabla y gráficas y reemplazar los resultados preliminares. No se inventaron mediciones para esa configuración.</p>
+  </section>
+</body>
+</html>

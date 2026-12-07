@@ -1,0 +1,13 @@
+{
+  "index": 13,
+  "total_tasks": 16,
+  "strategy": "lpt",
+  "node": "worker2",
+  "assigned": 313,
+  "processed": 313,
+  "failed": 0,
+  "list_seconds": 2.712877,
+  "process_seconds": 13.858421,
+  "worker_seconds": 16.902279,
+  "started_at": "2026-12-07T01:43:07.324206+00:00"
+}

@@ -1,0 +1,63 @@
+Name:               bordes-block-p8-r3
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+Labels:             batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+                    batch.kubernetes.io/job-name=bordes-block-p8-r3
+                    controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+                    job-name=bordes-block-p8-r3
+Annotations:        <none>
+Parallelism:        8
+Completions:        16
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Sun, 06 Dec 2026 13:47:25 -0600
+Completed At:       Sun, 06 Dec 2026 13:47:41 -0600
+Duration:           16s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+           batch.kubernetes.io/job-name=bordes-block-p8-r3
+           controller-uid=4e00255d-853f-4c24-891b-f180c4064790
+           job-name=bordes-block-p8-r3
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   16
+      ESTRATEGIA:    block
+      FALLO_INDICE:  -1
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-block-p8-r3
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age              From            Message
+  ----    ------            ----             ----            -------
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-0-kkn8h
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-2-xq6zp
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-5-nbz2c
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-6-jbxn5
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-3-wq6js
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-4-cjftc
+  Normal  SuccessfulCreate  16s              job-controller  Created pod: bordes-block-p8-r3-7-2gbzv
+  Normal  SuccessfulCreate  9s               job-controller  Created pod: bordes-block-p8-r3-8-g8nwc
+  Normal  SuccessfulCreate  7s (x7 over 8s)  job-controller  (combined from similar events): Created pod: bordes-block-p8-r3-15-m9rcw
+  Normal  Completed         0s               job-controller  Job completed

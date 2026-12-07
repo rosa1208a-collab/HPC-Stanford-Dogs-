@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+bordes-lpt-p1-r1-0-wr8r6    0/1     Completed   0          96s   10.244.3.70   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p1-r1-1-ntvfk    0/1     Completed   0          90s   10.244.2.62   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r1-10-dkbgn   0/1     Completed   0          36s   10.244.2.67   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r1-11-jq7jw   0/1     Completed   0          30s   10.244.1.69   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-12-m8j9s   0/1     Completed   0          24s   10.244.1.70   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-13-rd77f   0/1     Completed   0          18s   10.244.1.71   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-14-th4lk   0/1     Completed   0          12s   10.244.1.72   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-15-hbrbk   0/1     Completed   0          6s    10.244.1.73   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-2-cpmv9    0/1     Completed   0          84s   10.244.1.66   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-3-64hjl    0/1     Completed   0          78s   10.244.1.67   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-4-ndxzl    0/1     Completed   0          72s   10.244.2.63   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r1-5-5lzqp    0/1     Completed   0          66s   10.244.3.71   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p1-r1-6-h8mb9    0/1     Completed   0          60s   10.244.2.64   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r1-7-zhjgt    0/1     Completed   0          54s   10.244.2.65   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p1-r1-8-769qs    0/1     Completed   0          48s   10.244.1.68   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p1-r1-9-kw8mb    0/1     Completed   0          42s   10.244.2.66   stanford-dogs-worker3   <none>           <none>

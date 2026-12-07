@@ -1,0 +1,64 @@
+Name:               bordes-lpt-p8-r2
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=50b2305a-8742-4f0b-be75-5ca848f432fb
+Labels:             batch.kubernetes.io/controller-uid=50b2305a-8742-4f0b-be75-5ca848f432fb
+                    batch.kubernetes.io/job-name=bordes-lpt-p8-r2
+                    controller-uid=50b2305a-8742-4f0b-be75-5ca848f432fb
+                    job-name=bordes-lpt-p8-r2
+Annotations:        <none>
+Parallelism:        8
+Completions:        16
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Mon, 07 Dec 2026 01:47:04 +0000
+Completed At:       Mon, 07 Dec 2026 01:48:25 +0000
+Duration:           81s
+Pods Statuses:      0 Active (0 Ready) / 16 Succeeded / 0 Failed
+Completed Indexes:  0-15
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=50b2305a-8742-4f0b-be75-5ca848f432fb
+           batch.kubernetes.io/job-name=bordes-lpt-p8-r2
+           controller-uid=50b2305a-8742-4f0b-be75-5ca848f432fb
+           job-name=bordes-lpt-p8-r2
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   16
+      ESTRATEGIA:    lpt
+      FALLO_INDICE:  -1
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-lpt-p8-r2
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     pvc-nfs-examen
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age                From            Message
+  ----    ------            ----               ----            -------
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-0-7s8nf
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-1-ckq7x
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-2-nl4n5
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-6-87p8j
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-4-bg289
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-3-jfqv6
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-5-dlpzn
+  Normal  SuccessfulCreate  83s                job-controller  Created pod: bordes-lpt-p8-r2-7-9dndm
+  Normal  SuccessfulCreate  52s                job-controller  Created pod: bordes-lpt-p8-r2-8-66dtk
+  Normal  SuccessfulCreate  35s (x7 over 51s)  job-controller  (combined from similar events): Created pod: bordes-lpt-p8-r2-15-vn8p8
+  Normal  Completed         2s                 job-controller  Job completed

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford Dogs — presentación de 5 minutos</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #10202e; color: #f5f7fa; }
+    .slide { box-sizing: border-box; min-height: 100vh; padding: 7vh 9vw; display: flex; flex-direction: column; justify-content: center; border-bottom: 4px solid #12a6a6; page-break-after: always; }
+    h1 { font-size: clamp(2.4rem, 6vw, 5rem); color: #66e0d0; margin: 0 0 2rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: #66e0d0; margin: 0 0 1.5rem; }
+    p, li { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.5; }
+    li { margin: .5rem 0; }
+    img { max-width: 74vw; max-height: 42vh; object-fit: contain; background: white; padding: .5rem; }
+    .meta { color: #bbcad5; }
+    .warn { color: #ffd166; font-weight: bold; }
+    nav { position: fixed; right: 1rem; bottom: 1rem; color: #bbcad5; }
+    @media print {
+      body { background: white; color: #17212b; }
+      .slide { min-height: 0; height: 190mm; color: #17212b; border-color: #12a6a6; }
+      h1, h2 { color: #176b70; }
+      .meta { color: #4b5965; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <p class="meta">Equipo Stanford Dogs · demostración de 5 minutos</p>
+    <h1>Procesamiento de bordes en paralelo</h1>
+    <p>5,000 imágenes · Jobs indexados · tres estrategias de reparto</p>
+    <p class="warn">Las mediciones mostradas son de 8 tareas. La consigna detallada solicita repetir con 16.</p>
+    <p class="meta">0:00–0:40</p>
+  </section>
+  <section class="slide">
+    <h2>Del JPEG al borde</h2>
+    <ul>
+      <li>Grises → desenfoque gaussiano → Sobel X/Y → umbral binario.</li>
+      <li>Cada índice procesa una parte independiente y escribe CSV/JSON.</li>
+      <li><code>merge.py</code> reúne resultados y genera mosaico.</li>
+    </ul>
+    <p class="meta">0:40–1:20 · mostrar worker.py y reporte de tamaños</p>
+  </section>
+  <section class="slide">
+    <h2>Un Job, varios workers</h2>
+    <ul>
+      <li>Kind: un control-plane y tres workers.</li>
+      <li>Indexed Job: 8 índices, paralelismo 4 en la demo.</li>
+      <li>Los pods se distribuyeron entre tres nodos worker.</li>
+    </ul>
+    <p class="meta">1:20–2:20 · mostrar kubectl get pods -o wide</p>
+  </section>
+  <section class="slide">
+    <h2>¿Qué estrategia balancea mejor?</h2>
+    <p>Con 8 pods: speedup de 4.88× (block), 5.20× (cyclic) y 5.21× (LPT). El desbalance fue 1.119, 1.087 y 1.082, respectivamente.</p>
+    <img src="analisis/speedup.png" alt="Gráfica de speedup">
+    <p class="meta">2:20–3:50 · mostrar también las gráficas de eficiencia y desbalance</p>
+  </section>
+  <section class="slide">
+    <h2>Reintento y conclusión</h2>
+    <ul>
+      <li>El índice 3 falló una vez; Kubernetes lo reintentó y completó el Job.</li>
+      <li>LPT tuvo el mejor desbalance en p=8, aunque la ventaja fue pequeña.</li>
+      <li>Para cerrar la entrega: repetir las 36 corridas con 16 tareas y actualizar las gráficas.</li>
+    </ul>
+    <p class="meta">3:50–5:00 · mostrar evidencia del fallo y preguntas</p>
+  </section>
+  <nav>Desplázate para cambiar de diapositiva · Ctrl+P para imprimir</nav>
+</body>
+</html>

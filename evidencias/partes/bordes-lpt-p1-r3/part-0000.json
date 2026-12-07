@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "total_tasks": 16,
+  "strategy": "lpt",
+  "node": "stanford-dogs-worker2",
+  "assigned": 312,
+  "processed": 312,
+  "failed": 0,
+  "list_seconds": 0.110289,
+  "process_seconds": 1.76593,
+  "worker_seconds": 2.112956,
+  "started_at": "2026-12-06T19:50:56.661298+00:00"
+}

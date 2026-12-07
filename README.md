@@ -75,3 +75,68 @@ correspondiente en `/data/salida/demo`.
 El repositorio contiene el código y el reporte de tamaños, no las fotografías.
 `datos/entrada/` y `datos/salida/` están excluidos de Git; al clonar el
 proyecto, ejecuta `python download_dataset.py` para descargar la muestra.
+
+## Fase 2: Kind e Indexed Job
+
+Requisitos: Docker, `kind` y `kubectl`. Descarga el dataset y, desde la raíz
+del repositorio, genera la configuración con la ruta de datos de este equipo:
+
+```bash
+bash scripts/generar-kind-config.sh
+kind create cluster --name stanford-dogs --config kind-config.local.yaml
+docker build -t bordes:1.0 -t bordes:1.1 .
+kind load docker-image bordes:1.0 bordes:1.1 --name stanford-dogs
+```
+
+Prepara las 400 imágenes de demostración y ejecuta el Job (8 índices, 4 en
+paralelo):
+
+```bash
+mkdir -p datos/entrada/prueba400
+python -c 'from pathlib import Path; import shutil; src=sorted(Path("datos/entrada/stanforddogs").glob("*.jpg"))[:400]; dst=Path("datos/entrada/prueba400"); [shutil.copy2(p, dst/p.name) for p in src]; assert len(src) == 400'
+kubectl apply -f job.yaml
+kubectl wait --for=condition=complete job/bordes-prueba --timeout=1800s
+kubectl get pods -l app=bordes-prueba -o wide
+python merge.py --results-dir datos/salida/prueba400 --expected-tasks 8
+```
+
+## Fase 3: estrategias, experimentos y reintentos
+
+La rama de experimentos usa la imagen `bordes:1.1`, las estrategias `block`,
+`cyclic` y `lpt`, paralelismos 1/2/4/8 y 3 repeticiones. La configuración
+actual fija 16 tareas por experimento. Con el clúster activo, la imagen cargada
+y el dataset accesible en los nodos:
+
+```bash
+python experimentos.py correr
+python experimentos.py fallo
+```
+
+Antes de ejecutar, los comandos verifican el contexto `kind-stanford-dogs`, que
+los nodos estén listos y que existan las 5,000 imágenes. Si Kubernetes no puede
+crear o consultar un Job, el runner se detiene y no registra ese fallo de
+conexión como una medición experimental.
+
+`tiempos.csv` conserva las 36 mediciones anteriores con `tareas=8`; las
+nuevas corridas registran `tareas=16` y no se confunden con aquellas.
+
+## Fase 4: métricas y gráficas
+
+Después de completar las 36 corridas de 16 tareas:
+
+```bash
+python -m pip install pandas matplotlib
+python analisis.py
+```
+
+El análisis genera la tabla de speedup, eficiencia, fracción serial y
+desbalance, además de las gráficas en `analisis/`. No presentes las gráficas
+históricas de 8 tareas como resultados de la configuración de 16 tareas.
+
+## Demostración
+
+Usa el [guion de cinco minutos](DEMOSTRACION.md) después de regenerar los
+resultados de 16 tareas y las gráficas.
+La [presentación visual](presentacion.html) se puede abrir en un navegador; el
+[reporte técnico](reporte-tecnico.pdf) resume las mediciones disponibles e
+indica claramente que corresponden a 8 tareas.

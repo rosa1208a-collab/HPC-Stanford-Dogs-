@@ -1,0 +1,13 @@
+{
+  "index": 14,
+  "total_tasks": 16,
+  "strategy": "block",
+  "node": "worker1",
+  "assigned": 312,
+  "processed": 312,
+  "failed": 0,
+  "list_seconds": 2.881823,
+  "process_seconds": 13.491584,
+  "worker_seconds": 16.672823,
+  "started_at": "2026-12-07T00:21:21.702308+00:00"
+}

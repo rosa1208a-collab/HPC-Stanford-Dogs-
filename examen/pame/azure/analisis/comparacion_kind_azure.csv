@@ -1,0 +1,17 @@
+entorno,estrategia,paralelismo,promedio_s,desviacion_s,speedup,eficiencia_pct
+Kind,block,1,97.73,0.15,1.0,100.0
+Kind,block,2,50.07,0.67,1.952,97.59
+Kind,block,4,26.64,0.05,3.668,91.7
+Kind,block,8,15.67,0.02,6.235,77.94
+Kind,lpt,1,96.46,0.52,1.0,100.0
+Kind,lpt,2,48.37,0.61,1.994,99.71
+Kind,lpt,4,26.01,0.52,3.709,92.73
+Kind,lpt,8,14.97,0.61,6.442,80.53
+Azure,block,1,207.57,2.26,1.0,100.0
+Azure,block,2,130.36,8.65,1.592,79.61
+Azure,block,4,74.51,4.75,2.786,69.64
+Azure,block,8,80.77,1.46,2.57,32.12
+Azure,lpt,1,207.08,1.36,1.0,100.0
+Azure,lpt,2,120.51,1.06,1.718,85.92
+Azure,lpt,4,77.65,2.6,2.667,66.67
+Azure,lpt,8,84.72,5.64,2.444,30.55

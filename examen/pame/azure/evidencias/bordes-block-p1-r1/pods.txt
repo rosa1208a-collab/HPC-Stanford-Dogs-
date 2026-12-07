@@ -1,0 +1,17 @@
+NAME                          READY   STATUS      RESTARTS   AGE     IP           NODE      NOMINATED NODE   READINESS GATES
+bordes-block-p1-r1-0-4qm2d    0/1     Completed   0          3m30s   10.42.3.5    worker2   <none>           <none>
+bordes-block-p1-r1-1-gbkrz    0/1     Completed   0          3m17s   10.42.3.6    worker2   <none>           <none>
+bordes-block-p1-r1-10-l6gxn   0/1     Completed   0          79s     10.42.3.15   worker2   <none>           <none>
+bordes-block-p1-r1-11-lvqv8   0/1     Completed   0          66s     10.42.3.16   worker2   <none>           <none>
+bordes-block-p1-r1-12-pn27j   0/1     Completed   0          53s     10.42.3.17   worker2   <none>           <none>
+bordes-block-p1-r1-13-n9bxr   0/1     Completed   0          40s     10.42.3.18   worker2   <none>           <none>
+bordes-block-p1-r1-14-vx9nc   0/1     Completed   0          27s     10.42.3.19   worker2   <none>           <none>
+bordes-block-p1-r1-15-6wz9r   0/1     Completed   0          14s     10.42.3.20   worker2   <none>           <none>
+bordes-block-p1-r1-2-vrzrq    0/1     Completed   0          3m4s    10.42.3.7    worker2   <none>           <none>
+bordes-block-p1-r1-3-q5vw8    0/1     Completed   0          2m51s   10.42.3.8    worker2   <none>           <none>
+bordes-block-p1-r1-4-58j6l    0/1     Completed   0          2m38s   10.42.3.9    worker2   <none>           <none>
+bordes-block-p1-r1-5-85sgb    0/1     Completed   0          2m24s   10.42.3.10   worker2   <none>           <none>
+bordes-block-p1-r1-6-fdkm8    0/1     Completed   0          2m11s   10.42.3.11   worker2   <none>           <none>
+bordes-block-p1-r1-7-zkpmz    0/1     Completed   0          118s    10.42.3.12   worker2   <none>           <none>
+bordes-block-p1-r1-8-5dm67    0/1     Completed   0          105s    10.42.3.13   worker2   <none>           <none>
+bordes-block-p1-r1-9-r9tzg    0/1     Completed   0          92s     10.42.3.14   worker2   <none>           <none>

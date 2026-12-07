@@ -1,0 +1,17 @@
+NAME                          READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+bordes-block-p8-r3-0-kkn8h    0/1     Completed   0          16s   10.244.3.65   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r3-1-9b6ll    0/1     Completed   0          16s   10.244.1.61   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r3-10-878dz   0/1     Completed   0          8s    10.244.2.60   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r3-11-v87lt   0/1     Completed   0          8s    10.244.3.68   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r3-12-r578q   0/1     Completed   0          8s    10.244.1.64   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r3-13-vrrjd   0/1     Completed   0          8s    10.244.3.69   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r3-14-qvf9l   0/1     Completed   0          8s    10.244.1.65   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r3-15-m9rcw   0/1     Completed   0          7s    10.244.2.61   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r3-2-xq6zp    0/1     Completed   0          16s   10.244.2.56   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r3-3-wq6js    0/1     Completed   0          16s   10.244.3.67   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r3-4-cjftc    0/1     Completed   0          16s   10.244.3.66   stanford-dogs-worker    <none>           <none>
+bordes-block-p8-r3-5-nbz2c    0/1     Completed   0          16s   10.244.2.57   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r3-6-jbxn5    0/1     Completed   0          16s   10.244.1.62   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r3-7-2gbzv    0/1     Completed   0          16s   10.244.2.58   stanford-dogs-worker3   <none>           <none>
+bordes-block-p8-r3-8-g8nwc    0/1     Completed   0          9s    10.244.1.63   stanford-dogs-worker2   <none>           <none>
+bordes-block-p8-r3-9-5jhvv    0/1     Completed   0          8s    10.244.2.59   stanford-dogs-worker3   <none>           <none>

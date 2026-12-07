@@ -1,0 +1,9 @@
+NAME                          READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+bordes-cyclic-p2-r1-0-5vm76   0/1     Completed   0          39s   10.244.2.43   stanford-dogs-worker    <none>           <none>
+bordes-cyclic-p2-r1-1-pdf82   0/1     Completed   0          39s   10.244.1.41   stanford-dogs-worker3   <none>           <none>
+bordes-cyclic-p2-r1-2-2xp5g   0/1     Completed   0          29s   10.244.1.42   stanford-dogs-worker3   <none>           <none>
+bordes-cyclic-p2-r1-3-frn6s   0/1     Completed   0          29s   10.244.2.44   stanford-dogs-worker    <none>           <none>
+bordes-cyclic-p2-r1-4-hhxr7   0/1     Completed   0          19s   10.244.1.43   stanford-dogs-worker3   <none>           <none>
+bordes-cyclic-p2-r1-5-d8wrn   0/1     Completed   0          19s   10.244.3.51   stanford-dogs-worker2   <none>           <none>
+bordes-cyclic-p2-r1-6-qgpwp   0/1     Completed   0          10s   10.244.2.45   stanford-dogs-worker    <none>           <none>
+bordes-cyclic-p2-r1-7-nvhxt   0/1     Completed   0          10s   10.244.3.52   stanford-dogs-worker2   <none>           <none>

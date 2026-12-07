@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP             NODE                    NOMINATED NODE   READINESS GATES
+bordes-lpt-p8-r1-0-nf9c2    0/1     Completed   0          14s   10.244.1.115   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p8-r1-1-rpm29    0/1     Completed   0          14s   10.244.3.123   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p8-r1-10-78c4b   0/1     Completed   0          8s    10.244.2.108   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p8-r1-11-2gnx5   0/1     Completed   0          8s    10.244.3.126   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p8-r1-12-c26vn   0/1     Completed   0          8s    10.244.2.109   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p8-r1-13-2tvhf   0/1     Completed   0          8s    10.244.1.118   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p8-r1-14-8wp96   0/1     Completed   0          7s    10.244.3.127   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p8-r1-15-qbs27   0/1     Completed   0          7s    10.244.1.119   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p8-r1-2-z9m5j    0/1     Completed   0          14s   10.244.2.104   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p8-r1-3-hp5zb    0/1     Completed   0          14s   10.244.2.105   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p8-r1-4-8rxc5    0/1     Completed   0          14s   10.244.3.125   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p8-r1-5-sx2d2    0/1     Completed   0          14s   10.244.3.124   stanford-dogs-worker    <none>           <none>
+bordes-lpt-p8-r1-6-sljpt    0/1     Completed   0          14s   10.244.1.116   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p8-r1-7-bxxc5    0/1     Completed   0          14s   10.244.2.106   stanford-dogs-worker3   <none>           <none>
+bordes-lpt-p8-r1-8-x467q    0/1     Completed   0          8s    10.244.1.117   stanford-dogs-worker2   <none>           <none>
+bordes-lpt-p8-r1-9-64tnx    0/1     Completed   0          8s    10.244.2.107   stanford-dogs-worker3   <none>           <none>

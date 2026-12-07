@@ -1,0 +1,62 @@
+Name:               bordes-cyclic-p1-r1
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=6c085435-2168-4c18-99e5-d9d8f4b9b2b3
+Labels:             batch.kubernetes.io/controller-uid=6c085435-2168-4c18-99e5-d9d8f4b9b2b3
+                    batch.kubernetes.io/job-name=bordes-cyclic-p1-r1
+                    controller-uid=6c085435-2168-4c18-99e5-d9d8f4b9b2b3
+                    job-name=bordes-cyclic-p1-r1
+Annotations:        <none>
+Parallelism:        1
+Completions:        8
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2147483647
+Start Time:         Tue, 01 Dec 2026 23:48:54 -0600
+Completed At:       Tue, 01 Dec 2026 23:50:07 -0600
+Duration:           73s
+Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
+Completed Indexes:  0-7
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=6c085435-2168-4c18-99e5-d9d8f4b9b2b3
+           batch.kubernetes.io/job-name=bordes-cyclic-p1-r1
+           controller-uid=6c085435-2168-4c18-99e5-d9d8f4b9b2b3
+           job-name=bordes-cyclic-p1-r1
+  Containers:
+   worker:
+    Image:      bordes:1.1
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:   8
+      ESTRATEGIA:    cyclic
+      FALLO_INDICE:  -1
+      DATA_DIR:      /data/entrada/stanforddogs
+      OUTPUT_DIR:    /data/salida/bordes-cyclic-p1-r1
+      NODE_NAME:      (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data
+    HostPathType:  
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  73s   job-controller  Created pod: bordes-cyclic-p1-r1-0-bcgnt
+  Normal  SuccessfulCreate  64s   job-controller  Created pod: bordes-cyclic-p1-r1-1-bhswr
+  Normal  SuccessfulCreate  54s   job-controller  Created pod: bordes-cyclic-p1-r1-2-ddvc6
+  Normal  SuccessfulCreate  45s   job-controller  Created pod: bordes-cyclic-p1-r1-3-xcbnw
+  Normal  SuccessfulCreate  36s   job-controller  Created pod: bordes-cyclic-p1-r1-4-j7hrm
+  Normal  SuccessfulCreate  26s   job-controller  Created pod: bordes-cyclic-p1-r1-5-5mj9r
+  Normal  SuccessfulCreate  17s   job-controller  Created pod: bordes-cyclic-p1-r1-6-8d4jh
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: bordes-cyclic-p1-r1-7-sccn9
+  Normal  Completed         0s    job-controller  Job completed
