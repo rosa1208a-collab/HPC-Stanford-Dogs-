@@ -1,0 +1,17 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP            NODE      NOMINATED NODE   READINESS GATES
+bordes-lpt-p8-r2-0-7s8nf    0/1     Completed   0          82s   10.42.3.229   worker2   <none>           <none>
+bordes-lpt-p8-r2-1-ckq7x    0/1     Completed   0          82s   10.42.1.131   worker1   <none>           <none>
+bordes-lpt-p8-r2-10-png7m   0/1     Completed   0          34s   10.42.3.232   worker2   <none>           <none>
+bordes-lpt-p8-r2-11-9dr75   0/1     Completed   0          34s   10.42.1.134   worker1   <none>           <none>
+bordes-lpt-p8-r2-12-d2mtz   0/1     Completed   0          34s   10.42.3.233   worker2   <none>           <none>
+bordes-lpt-p8-r2-13-96hjh   0/1     Completed   0          34s   10.42.1.135   worker1   <none>           <none>
+bordes-lpt-p8-r2-14-v9ckv   0/1     Completed   0          34s   10.42.1.136   worker1   <none>           <none>
+bordes-lpt-p8-r2-15-vn8p8   0/1     Completed   0          34s   10.42.3.234   worker2   <none>           <none>
+bordes-lpt-p8-r2-2-nl4n5    0/1     Completed   0          82s   10.42.3.230   worker2   <none>           <none>
+bordes-lpt-p8-r2-3-jfqv6    0/1     Completed   0          82s   10.42.1.132   worker1   <none>           <none>
+bordes-lpt-p8-r2-4-bg289    0/1     Completed   0          82s   10.42.3.231   worker2   <none>           <none>
+bordes-lpt-p8-r2-5-dlpzn    0/1     Completed   0          82s   10.42.0.25    lider     <none>           <none>
+bordes-lpt-p8-r2-6-87p8j    0/1     Completed   0          82s   10.42.1.133   worker1   <none>           <none>
+bordes-lpt-p8-r2-7-9dndm    0/1     Completed   0          82s   10.42.0.26    lider     <none>           <none>
+bordes-lpt-p8-r2-8-66dtk    0/1     Completed   0          51s   10.42.0.27    lider     <none>           <none>
+bordes-lpt-p8-r2-9-hf5cj    0/1     Completed   0          50s   10.42.0.28    lider     <none>           <none>

@@ -1,0 +1,2 @@
+NAME                  STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES       SELECTOR
+bordes-prueba-azure   Complete   2/2           76s        16m   worker       bordes:1.1   batch.kubernetes.io/controller-uid=8ed8c710-869d-42b2-95c3-3dd872c79218

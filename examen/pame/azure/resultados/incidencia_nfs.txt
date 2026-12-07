@@ -1,0 +1,20 @@
+INCIDENCIA DURANTE LOS EXPERIMENTOS EN AZURE
+
+Durante la primera ejecución de block con paralelismo 8 y repetición 1,
+dos pods no pudieron montar el almacenamiento NFS porque el servidor
+no tenía autorizada la dirección IP del nodo líder.
+
+La ejecución inicial registró un tiempo de 1780.40 segundos y no se
+consideró válida para la comparación de rendimiento.
+
+Se corrigió la configuración de /etc/exports en el servidor NFS,
+agregando la dirección 10.0.0.4 y actualizando las exportaciones.
+
+Después de corregir el problema, se repitió el experimento:
+block, paralelismo 8, repetición 1.
+
+El nuevo experimento terminó correctamente en 79.70 segundos,
+con 16 archivos CSV, 16 archivos JSON y 5000 imágenes procesadas
+sin errores.
+
+Para el análisis se utiliza únicamente la repetición corregida.
