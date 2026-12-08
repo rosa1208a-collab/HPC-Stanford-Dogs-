@@ -1,0 +1,74 @@
+# Job indexado: corre el detector de bordes en varios pods a la vez.
+# Prueba de 400 fotos: 6 tareas, las 6 al mismo tiempo, 2 pods por nodo (lider, worker1, worker2).
+# Cada pod toma su pedazo de fotos según su índice (JOB_COMPLETION_INDEX) y la estrategia.
+#
+# Antes de aplicarlo cambia TU_USUARIO por tu usuario de GitHub en minúsculas
+# (o usa construir-imagen.sh, que te dice el comando).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bordes-prueba-400
+  labels:
+    app: bordes
+spec:
+  completionMode: Indexed
+  completions: 6
+  parallelism: 6
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: bordes
+        prueba: "400"
+    spec:
+      restartPolicy: Never
+      securityContext:          # mismo usuario que dueño de /srv/datos en el NFS
+        runAsUser: 1000
+        runAsGroup: 1000
+
+      # Repartir los pods parejo entre los 3 nodos (máximo 1 de diferencia).
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: bordes
+              prueba: "400"
+      # Por si el líder tiene el taint de control-plane, que también acepte pods.
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+
+      containers:
+        - name: worker
+          image: ghcr.io/TU_USUARIO/bordes:1.0
+          imagePullPolicy: Always       # que la baje de GHCR sí o sí
+          env:
+            - name: TOTAL_TASKS
+              value: "6"                # tiene que ser igual a completions
+            - name: ESTRATEGIA
+              value: "block"
+            - name: DATA_DIR
+              value: /data/entrada/prueba400
+            - name: OUTPUT_DIR
+              value: /data/salida/prueba400
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: datos
+              mountPath: /data          # /data aquí = /srv/datos en el líder
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: pvc-nfs-examen

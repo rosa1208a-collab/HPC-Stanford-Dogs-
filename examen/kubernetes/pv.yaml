@@ -1,0 +1,21 @@
+# PersistentVolume: le dice a k3s dónde está el almacenamiento.
+# Apunta al NFS del líder (10.0.0.4:/srv/datos).
+# ReadWriteMany porque todos los pods, en los 3 nodos, leen y escriben ahí al mismo tiempo.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-nfs-examen
+  labels:
+    app: bordes
+spec:
+  capacity:
+    storage: 20Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain   # si se borra el PVC, los datos se quedan
+  storageClassName: ""                    # sin clase: así no lo agarra local-path de k3s
+  mountOptions:
+    - nfsvers=4.2
+  nfs:
+    server: 10.0.0.4
+    path: /srv/datos

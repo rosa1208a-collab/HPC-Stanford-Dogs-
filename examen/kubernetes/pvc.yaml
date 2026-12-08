@@ -1,0 +1,16 @@
+# PersistentVolumeClaim: pide usar el espacio del PV de NFS.
+# Se llama pvc-nfs-examen porque así lo usan los Jobs de los experimentos (examen/pame/azure/manifiestos).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-nfs-examen
+  labels:
+    app: bordes
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""          # igual que el PV, para que no use local-path
+  volumeName: pv-nfs-examen     # se amarra directo a nuestro PV
+  resources:
+    requests:
+      storage: 20Gi
