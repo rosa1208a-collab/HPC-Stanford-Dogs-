@@ -13,4 +13,4 @@ spec:
   volumeName: pv-nfs-examen     # se amarra directo a nuestro PV
   resources:
     requests:
-      storage: 20Gi
+      storage: 10Gi

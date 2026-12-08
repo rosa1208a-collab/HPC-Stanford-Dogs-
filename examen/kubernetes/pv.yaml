@@ -9,7 +9,7 @@ metadata:
     app: bordes
 spec:
   capacity:
-    storage: 20Gi
+    storage: 10Gi
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain   # si se borra el PVC, los datos se quedan

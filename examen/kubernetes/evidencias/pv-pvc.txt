@@ -1,0 +1,5 @@
+NAME                             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/pv-nfs-examen   10Gi       RWX            Retain           Bound    default/pvc-nfs-examen                  <unset>                          9d
+
+NAME                                   STATUS   VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pvc-nfs-examen   Bound    pv-nfs-examen   10Gi       RWX                           <unset>                 9d

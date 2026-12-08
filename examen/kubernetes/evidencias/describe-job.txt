@@ -1,0 +1,59 @@
+Name:               bordes-prueba-400
+Namespace:          default
+Selector:           batch.kubernetes.io/controller-uid=2aa09a26-a66a-4781-b0df-bc53af4bc7ba
+Labels:             app=bordes
+Annotations:        <none>
+Parallelism:        6
+Completions:        6
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2
+Start Time:         Tue, 08 Dec 2026 08:01:17 +0000
+Completed At:       Tue, 08 Dec 2026 08:01:33 +0000
+Duration:           16s
+Pods Statuses:      0 Active (0 Ready) / 6 Succeeded / 0 Failed
+Completed Indexes:  0-5
+Pod Template:
+  Labels:  app=bordes
+           batch.kubernetes.io/controller-uid=2aa09a26-a66a-4781-b0df-bc53af4bc7ba
+           batch.kubernetes.io/job-name=bordes-prueba-400
+           controller-uid=2aa09a26-a66a-4781-b0df-bc53af4bc7ba
+           job-name=bordes-prueba-400
+           prueba=400
+  Containers:
+   worker:
+    Image:      ghcr.io/galvandelacruzangeldolores/bordes:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      TOTAL_TASKS:  6
+      ESTRATEGIA:   block
+      DATA_DIR:     /data/entrada/prueba400
+      OUTPUT_DIR:   /data/salida/prueba400
+      NODE_NAME:     (v1:spec.nodeName)
+    Mounts:
+      /data from datos (rw)
+  Volumes:
+   datos:
+    Type:                       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:                  pvc-nfs-examen
+    ReadOnly:                   false
+  Topology Spread Constraints:  kubernetes.io/hostname:DoNotSchedule when max skew 1 is exceeded for selector app=bordes,prueba=400
+  Node-Selectors:               <none>
+  Tolerations:                  node-role.kubernetes.io/control-plane:NoSchedule op=Exists
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-0-s5z4f
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-2-4b5w8
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-1-xx7l2
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-4-tszw8
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-5-cl9zj
+  Normal  SuccessfulCreate  16s   job-controller  Created pod: bordes-prueba-400-3-28j4j
+  Normal  Completed         0s    job-controller  Job completed

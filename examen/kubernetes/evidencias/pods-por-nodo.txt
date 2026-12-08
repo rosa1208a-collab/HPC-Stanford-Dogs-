@@ -1,0 +1,3 @@
+      2 lider
+      2 worker1
+      2 worker2

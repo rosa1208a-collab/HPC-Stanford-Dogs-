@@ -1,0 +1,18 @@
+[pod/bordes-prueba-400-5-cl9zj/worker] OK 00398.jpg (161.567 ms)
+[pod/bordes-prueba-400-5-cl9zj/worker] OK 00399.jpg (34.945 ms)
+[pod/bordes-prueba-400-5-cl9zj/worker] Índice 5: 67/67 procesadas; partes guardadas en /data/salida/prueba400
+[pod/bordes-prueba-400-0-s5z4f/worker] OK 00064.jpg (915.429 ms)
+[pod/bordes-prueba-400-0-s5z4f/worker] OK 00065.jpg (1157.079 ms)
+[pod/bordes-prueba-400-0-s5z4f/worker] Índice 0: 66/66 procesadas; partes guardadas en /data/salida/prueba400
+[pod/bordes-prueba-400-1-xx7l2/worker] OK 00131.jpg (43.152 ms)
+[pod/bordes-prueba-400-1-xx7l2/worker] OK 00132.jpg (47.554 ms)
+[pod/bordes-prueba-400-1-xx7l2/worker] Índice 1: 67/67 procesadas; partes guardadas en /data/salida/prueba400
+[pod/bordes-prueba-400-2-4b5w8/worker] OK 00198.jpg (2026.33 ms)
+[pod/bordes-prueba-400-2-4b5w8/worker] OK 00199.jpg (38.946 ms)
+[pod/bordes-prueba-400-2-4b5w8/worker] Índice 2: 67/67 procesadas; partes guardadas en /data/salida/prueba400
+[pod/bordes-prueba-400-3-28j4j/worker] OK 00264.jpg (44.891 ms)
+[pod/bordes-prueba-400-3-28j4j/worker] OK 00265.jpg (43.554 ms)
+[pod/bordes-prueba-400-3-28j4j/worker] Índice 3: 66/66 procesadas; partes guardadas en /data/salida/prueba400
+[pod/bordes-prueba-400-4-tszw8/worker] OK 00331.jpg (45.973 ms)
+[pod/bordes-prueba-400-4-tszw8/worker] OK 00332.jpg (35.436 ms)
+[pod/bordes-prueba-400-4-tszw8/worker] Índice 4: 67/67 procesadas; partes guardadas en /data/salida/prueba400

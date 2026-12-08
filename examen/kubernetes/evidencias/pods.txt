@@ -1,0 +1,7 @@
+NAME                        READY   STATUS      RESTARTS   AGE   IP            NODE      NOMINATED NODE   READINESS GATES
+bordes-prueba-400-0-s5z4f   0/1     Completed   0          16s   10.42.3.241   worker2   <none>           <none>
+bordes-prueba-400-1-xx7l2   0/1     Completed   0          16s   10.42.0.33    lider     <none>           <none>
+bordes-prueba-400-2-4b5w8   0/1     Completed   0          16s   10.42.1.143   worker1   <none>           <none>
+bordes-prueba-400-3-28j4j   0/1     Completed   0          16s   10.42.0.34    lider     <none>           <none>
+bordes-prueba-400-4-tszw8   0/1     Completed   0          16s   10.42.3.242   worker2   <none>           <none>
+bordes-prueba-400-5-cl9zj   0/1     Completed   0          16s   10.42.1.144   worker1   <none>           <none>
