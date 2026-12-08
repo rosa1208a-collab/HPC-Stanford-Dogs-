@@ -2,7 +2,7 @@
 # Prueba de 400 fotos: 6 tareas, las 6 al mismo tiempo, 2 pods por nodo (lider, worker1, worker2).
 # Cada pod toma su pedazo de fotos según su índice (JOB_COMPLETION_INDEX) y la estrategia.
 #
-# Antes de aplicarlo cambia TU_USUARIO por tu usuario de GitHub en minúsculas
+# Antes de aplicarlo cambia galvandelacruzangeldolores por tu usuario de GitHub en minúsculas
 # (o usa construir-imagen.sh, que te dice el comando).
 apiVersion: batch/v1
 kind: Job
@@ -43,7 +43,7 @@ spec:
 
       containers:
         - name: worker
-          image: ghcr.io/TU_USUARIO/bordes:1.0
+          image: ghcr.io/galvandelacruzangeldolores/bordes:1.0
           imagePullPolicy: Always       # que la baje de GHCR sí o sí
           env:
             - name: TOTAL_TASKS
